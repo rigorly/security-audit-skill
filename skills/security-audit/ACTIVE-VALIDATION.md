@@ -83,7 +83,17 @@ Some protocols have a ready, zero-dependency probe under `standards/probes/`. A 
   node "$SKILL_DIR/standards/probes/mqtt-probe.cjs" --engagement <file> --target 127.0.0.1:1883 --action publish --topic other-tenant/cmd --payload test --qos 1
   ```
 
-  A password, when the test needs one, comes from an environment variable named by `--password-env`, holding a dummy credential of the test environment; the probe never takes it on the command line and never prints it. HTTP, object storage, and streaming have no ready probe yet; run their classes with the harness tools.
+- **HTTP**: `standards/probes/http-probe.cjs`, over HTTP or HTTPS. `--action request` reports the status, the security headers (HSTS, CSP, X-Frame-Options, CORS), the cookie flags, the server fingerprint and any error or stack-trace signature; `--action compare` sends the same request as two identities and flags whether the second reached the same resource (an authorization / IDOR check). It reports headers and sizes, never the body.
+
+  ```sh
+  # The configuration served at runtime (answers WSTG-CONF-07, WSTG-CLNT-07, WSTG-CLNT-09, WSTG-SESS-02, WSTG-ERRH-02).
+  node "$SKILL_DIR/standards/probes/http-probe.cjs" --engagement <file> --target 127.0.0.1:8080 --action request --path /
+
+  # Authorization: does identity B reach identity A's resource? (tokens come from the environment, never printed)
+  A_TOKEN=... B_TOKEN=... node "$SKILL_DIR/standards/probes/http-probe.cjs" --engagement <file> --target 127.0.0.1:8080     --action compare --path /orders/2 --auth-env A_TOKEN --auth-b-env B_TOKEN
+  ```
+
+  A password, when the test needs one, comes from an environment variable named by `--password-env`, holding a dummy credential of the test environment; the probe never takes it on the command line and never prints it. Object storage and streaming have no ready probe yet; run their classes with the harness tools.
 
 ## What the report may claim
 

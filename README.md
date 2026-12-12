@@ -285,6 +285,8 @@ Multiple runs against the same repo are additive. The skill uses prior ledgers a
 | `standards/active-gate.test.cjs` | Tests of the gate |
 | `standards/probes/mqtt-probe.cjs` | Zero-dependency MQTT 3.1.1 probe (connect, subscribe, publish) for an authorised active step; runs the gate itself before opening a socket |
 | `standards/probes/mqtt-probe.test.cjs` | Codec and live mock-broker tests of the MQTT probe |
+| `standards/probes/http-probe.cjs` | Zero-dependency HTTP/HTTPS probe: one request, or the same request as two identities for an authorization check; reports headers, cookie flags, CORS and error signatures, never the body |
+| `standards/probes/http-probe.test.cjs` | Header, credential and live mock-server tests of the HTTP probe |
 | `STANDARDS.md` | The standards pass: what the report may claim by each document, the steps, the rating rules, the checklist pass, and the limits |
 | `standards/standards.cjs` | Zero-dependency script of the standards pass: writes the classification and checklist prompts, checks the replies against the catalog, and writes `SECURITY-ASSESSMENT.md` and `standards.json` |
 | `standards/cvss4.cjs` | Zero-dependency CVSS v4.0 parser and scorer, with the tables of the FIRST reference calculator (BSD-2-Clause) |
