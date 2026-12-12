@@ -280,6 +280,7 @@ Multiple runs against the same repo are additive. The skill uses prior ledgers a
 | `DELEGATION.md`, `delegate/run-agents.cjs` | Starting the agents when the harness cannot start subagents: what to tell the user, the limits of each agent, and a reference script for one harness. It asks the user first. |
 | `unit-review/plan-units.test.cjs`, `unit-review/merge-units.test.cjs` | Planner and merge tests |
 | `unit-review/examples/` | A GitLab CI job and a GitHub Actions workflow that run the audit on the default branch and keep the baseline |
+| `RUNBOOK.md` | The complete whitebox run end to end: audit, standards classification, active validation of all four protocols, and the final report, as one ordered sequence of commands |
 | `ACTIVE-VALIDATION.md` | The active validation mode: the authorisation rule, the gate, where it fits, the steps, the active test classes by protocol (HTTP, MQTT, object storage, streaming), and the limits |
 | `standards/active-gate.cjs` | Zero-dependency authorization gate: decides whether one target and one protocol are authorised by the engagement record, and never clears production |
 | `standards/active-gate.test.cjs` | Tests of the gate |
@@ -287,6 +288,10 @@ Multiple runs against the same repo are additive. The skill uses prior ledgers a
 | `standards/probes/mqtt-probe.test.cjs` | Codec and live mock-broker tests of the MQTT probe |
 | `standards/probes/http-probe.cjs` | Zero-dependency HTTP/HTTPS probe: one request, or the same request as two identities for an authorization check; reports headers, cookie flags, CORS and error signatures, never the body |
 | `standards/probes/http-probe.test.cjs` | Header, credential and live mock-server tests of the HTTP probe |
+| `standards/probes/s3-probe.cjs` | Zero-dependency object-storage probe for S3-compatible stores (anonymous, signed get/list/put, cross-tenant compare) with AWS Signature V4 |
+| `standards/probes/s3-probe.test.cjs` | SigV4 vector and live mock-store tests of the S3 probe |
+| `standards/probes/streaming-probe.cjs` | Zero-dependency RTSP streaming probe (options, describe) for play-authorization checks |
+| `standards/probes/streaming-probe.test.cjs` | RTSP codec and live mock-server tests of the streaming probe |
 | `STANDARDS.md` | The standards pass: what the report may claim by each document, the steps, the rating rules, the checklist pass, and the limits |
 | `standards/standards.cjs` | Zero-dependency script of the standards pass: writes the classification and checklist prompts, checks the replies against the catalog, and writes `SECURITY-ASSESSMENT.md` and `standards.json` |
 | `standards/cvss4.cjs` | Zero-dependency CVSS v4.0 parser and scorer, with the tables of the FIRST reference calculator (BSD-2-Clause) |

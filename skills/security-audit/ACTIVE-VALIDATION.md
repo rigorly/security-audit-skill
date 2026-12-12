@@ -93,7 +93,27 @@ Some protocols have a ready, zero-dependency probe under `standards/probes/`. A 
   A_TOKEN=... B_TOKEN=... node "$SKILL_DIR/standards/probes/http-probe.cjs" --engagement <file> --target 127.0.0.1:8080     --action compare --path /orders/2 --auth-env A_TOKEN --auth-b-env B_TOKEN
   ```
 
-  A password, when the test needs one, comes from an environment variable named by `--password-env`, holding a dummy credential of the test environment; the probe never takes it on the command line and never prints it. Object storage and streaming have no ready probe yet; run their classes with the harness tools.
+  A password, when the test needs one, comes from an environment variable named by `--password-env`, holding a dummy credential of the test environment; the probe never takes it on the command line and never prints it. HLS, object storage, and streaming are covered below.
+
+- **Object storage (S3)**: `standards/probes/s3-probe.cjs`, for any S3-compatible store (AWS S3, MinIO, Ceph, R2). `--action anonymous` tries an unsigned read or listing (public exposure); `--action get`/`list`/`put` are signed with AWS Signature V4 from test keys in the environment; `--action compare` reads the same object as two identities and flags whether the second reached it (cross-tenant).
+
+  ```sh
+  # Is the object or the bucket listing public?
+  node "$SKILL_DIR/standards/probes/s3-probe.cjs" --engagement <file> --target 127.0.0.1:9000 --action anonymous --bucket tenant-a
+
+  # Does tenant B's key reach tenant A's object? (keys come from the environment, never printed)
+  KA=... SA=... KB=... SB=... node "$SKILL_DIR/standards/probes/s3-probe.cjs" --engagement <file> --target 127.0.0.1:9000 \
+    --action compare --bucket tenant-a --key secret.txt --access-env KA --secret-env SA --access-b-env KB --secret-b-env SB
+  ```
+
+- **Streaming (RTSP)**: `standards/probes/streaming-probe.cjs`. `--action options` reports the methods the server offers; `--action describe` tells whether a stream is described without credentials (open) or demands authentication (401, with the scheme). HLS and DASH are plain HTTP, so use the HTTP probe for the playlist and the segment.
+
+  ```sh
+  # Can a stream be described without credentials?
+  node "$SKILL_DIR/standards/probes/streaming-probe.cjs" --engagement <file> --target 127.0.0.1:554 --action describe --path /cam1
+  ```
+
+  RTMP (a binary handshake) and WebRTC signaling have no ready probe; drive them with the harness tools under the same rules.
 
 ## What the report may claim
 
