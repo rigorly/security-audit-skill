@@ -83,6 +83,8 @@ The agent chooses the mode from the request (`SKILL.md`, `Choose a workflow`). A
 | Diff review (`DIFF-REVIEW.md`) | One change, in CI or in a session | One read-only reviewer, one pass | A merge request comment, SARIF or Code Quality reports, and the pipeline status |
 | Six-phase audit (`SKILL.md`) | A deeper audit of a scope: sandboxed reproduction, coverage ledger, independent verification | A parent with isolated hunters, critics, and verifiers | `REPORT.md`, `FINDINGS-DETAIL.md`, `NEEDS-VALIDATION.md`, `findings.json`, `coverage-ledger.json` |
 
+After an audit, the standards pass (`STANDARDS.md`) states the findings in the terms of the BSI guide for IS penetration tests, the OWASP Web Security Testing Guide v4.2, the OWASP Top 10:2025, CVSS v4.0, and ISO/IEC 27001:2022, and writes `SECURITY-ASSESSMENT.md`. This pass is an addition of this fork. With an authorised `local` or `staging` target, the active validation pass (`ACTIVE-VALIDATION.md`) then reproduces the leads and runs the running-system tests over HTTP, MQTT, object storage, and streaming, gated so that it never touches production. This pass is an addition of this fork too.
+
 How the first two work together:
 
 1. The unit review reads the code that exists and writes a baseline: the content id of each reviewed file and the findings.
@@ -141,6 +143,12 @@ To review one change:
 
 ```
 security review of this branch against main
+```
+
+To get the report by the standards (the agent asks for the test object, the scope, and who authorised the test):
+
+```
+security audit this codebase, with a report by BSI, OWASP WSTG, OWASP Top 10, CVSS 4.0 and ISO 27001, in German
 ```
 
 To get a first version of the threat model file, which the owners then correct:
@@ -272,6 +280,18 @@ Multiple runs against the same repo are additive. The skill uses prior ledgers a
 | `DELEGATION.md`, `delegate/run-agents.cjs` | Starting the agents when the harness cannot start subagents: what to tell the user, the limits of each agent, and a reference script for one harness. It asks the user first. |
 | `unit-review/plan-units.test.cjs`, `unit-review/merge-units.test.cjs` | Planner and merge tests |
 | `unit-review/examples/` | A GitLab CI job and a GitHub Actions workflow that run the audit on the default branch and keep the baseline |
+| `ACTIVE-VALIDATION.md` | The active validation mode: the authorisation rule, the gate, where it fits, the steps, the active test classes by protocol (HTTP, MQTT, object storage, streaming), and the limits |
+| `standards/active-gate.cjs` | Zero-dependency authorization gate: decides whether one target and one protocol are authorised by the engagement record, and never clears production |
+| `standards/active-gate.test.cjs` | Tests of the gate |
+| `standards/probes/mqtt-probe.cjs` | Zero-dependency MQTT 3.1.1 probe (connect, subscribe, publish) for an authorised active step; runs the gate itself before opening a socket |
+| `standards/probes/mqtt-probe.test.cjs` | Codec and live mock-broker tests of the MQTT probe |
+| `STANDARDS.md` | The standards pass: what the report may claim by each document, the steps, the rating rules, the checklist pass, and the limits |
+| `standards/standards.cjs` | Zero-dependency script of the standards pass: writes the classification and checklist prompts, checks the replies against the catalog, and writes `SECURITY-ASSESSMENT.md` and `standards.json` |
+| `standards/cvss4.cjs` | Zero-dependency CVSS v4.0 parser and scorer, with the tables of the FIRST reference calculator (BSD-2-Clause) |
+| `standards/catalog.json` | The identifiers that the pass accepts: the 97 tests of the Web Security Testing Guide v4.2, the OWASP Top 10 of 2025 and 2021, the Annex A controls of ISO/IEC 27001:2022, and the BSI rating scale |
+| `standards/classify.md`, `standards/wstg-check.md` | The prompts of the classification agents and of the checklist agents |
+| `standards/engagement.example.json` | The engagement record: test object, scope, period, contacts, and the authorisation of the test |
+| `standards/cvss4.test.cjs`, `standards/standards.test.cjs` | Tests of the scorer and of the pass |
 | `DIFF-REVIEW.md` | Diff review mode: steps, gate policy, known findings, reviewer settings, pipeline safety, limits |
 | `THREAT-MODEL.md` | Format and rules of the threat model file in a reviewed repository, and how to write the first version |
 | `diff-review/instructions.md` | The reviewer's rules, method, severity scale, and output contract |

@@ -1,0 +1,899 @@
+{
+ "$comment": "The identifiers that standards.cjs accepts. Names of tests, categories, and controls are those of the cited documents; the `evidence` of a WSTG test and the BSI mapping are decisions of this skill (STANDARDS.md).",
+ "wstg": {
+  "version": "4.2",
+  "source": "OWASP Web Security Testing Guide v4.2, https://owasp.org/www-project-web-security-testing-guide/v42/ (CC BY-SA 4.0)",
+  "categories": {
+   "INFO": "Information Gathering",
+   "CONF": "Configuration and Deployment Management Testing",
+   "IDNT": "Identity Management Testing",
+   "ATHN": "Authentication Testing",
+   "ATHZ": "Authorization Testing",
+   "SESS": "Session Management Testing",
+   "INPV": "Input Validation Testing",
+   "ERRH": "Testing for Error Handling",
+   "CRYP": "Testing for Weak Cryptography",
+   "BUSL": "Business Logic Testing",
+   "CLNT": "Client-side Testing",
+   "APIT": "API Testing"
+  },
+  "tests": [
+   {
+    "id": "WSTG-INFO-01",
+    "name": "Conduct Search Engine Discovery Reconnaissance for Information Leakage",
+    "evidence": "runtime"
+   },
+   {
+    "id": "WSTG-INFO-02",
+    "name": "Fingerprint Web Server",
+    "evidence": "runtime"
+   },
+   {
+    "id": "WSTG-INFO-03",
+    "name": "Review Webserver Metafiles for Information Leakage",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-INFO-04",
+    "name": "Enumerate Applications on Webserver",
+    "evidence": "runtime"
+   },
+   {
+    "id": "WSTG-INFO-05",
+    "name": "Review Webpage Content for Information Leakage",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-INFO-06",
+    "name": "Identify Application Entry Points",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INFO-07",
+    "name": "Map Execution Paths Through Application",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INFO-08",
+    "name": "Fingerprint Web Application Framework",
+    "evidence": "runtime"
+   },
+   {
+    "id": "WSTG-INFO-09",
+    "name": "Fingerprint Web Application",
+    "evidence": "runtime"
+   },
+   {
+    "id": "WSTG-INFO-10",
+    "name": "Map Application Architecture",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CONF-01",
+    "name": "Test Network Infrastructure Configuration",
+    "evidence": "runtime"
+   },
+   {
+    "id": "WSTG-CONF-02",
+    "name": "Test Application Platform Configuration",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CONF-03",
+    "name": "Test File Extensions Handling for Sensitive Information",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CONF-04",
+    "name": "Review Old Backup and Unreferenced Files for Sensitive Information",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CONF-05",
+    "name": "Enumerate Infrastructure and Application Admin Interfaces",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CONF-06",
+    "name": "Test HTTP Methods",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CONF-07",
+    "name": "Test HTTP Strict Transport Security",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CONF-08",
+    "name": "Test RIA Cross Domain Policy",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CONF-09",
+    "name": "Test File Permission",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CONF-10",
+    "name": "Test for Subdomain Takeover",
+    "evidence": "runtime"
+   },
+   {
+    "id": "WSTG-CONF-11",
+    "name": "Test Cloud Storage",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-IDNT-01",
+    "name": "Test Role Definitions",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-IDNT-02",
+    "name": "Test User Registration Process",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-IDNT-03",
+    "name": "Test Account Provisioning Process",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-IDNT-04",
+    "name": "Testing for Account Enumeration and Guessable User Account",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-IDNT-05",
+    "name": "Testing for Weak or Unenforced Username Policy",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-ATHN-01",
+    "name": "Testing for Credentials Transported over an Encrypted Channel",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-ATHN-02",
+    "name": "Testing for Default Credentials",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-ATHN-03",
+    "name": "Testing for Weak Lock Out Mechanism",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-ATHN-04",
+    "name": "Testing for Bypassing Authentication Schema",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-ATHN-05",
+    "name": "Testing for Vulnerable Remember Password",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-ATHN-06",
+    "name": "Testing for Browser Cache Weaknesses",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-ATHN-07",
+    "name": "Testing for Weak Password Policy",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-ATHN-08",
+    "name": "Testing for Weak Security Question Answer",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-ATHN-09",
+    "name": "Testing for Weak Password Change or Reset Functionalities",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-ATHN-10",
+    "name": "Testing for Weaker Authentication in Alternative Channel",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-ATHZ-01",
+    "name": "Testing Directory Traversal File Include",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-ATHZ-02",
+    "name": "Testing for Bypassing Authorization Schema",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-ATHZ-03",
+    "name": "Testing for Privilege Escalation",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-ATHZ-04",
+    "name": "Testing for Insecure Direct Object References",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-SESS-01",
+    "name": "Testing for Session Management Schema",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-SESS-02",
+    "name": "Testing for Cookies Attributes",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-SESS-03",
+    "name": "Testing for Session Fixation",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-SESS-04",
+    "name": "Testing for Exposed Session Variables",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-SESS-05",
+    "name": "Testing for Cross Site Request Forgery",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-SESS-06",
+    "name": "Testing for Logout Functionality",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-SESS-07",
+    "name": "Testing Session Timeout",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-SESS-08",
+    "name": "Testing for Session Puzzling",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-SESS-09",
+    "name": "Testing for Session Hijacking",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-INPV-01",
+    "name": "Testing for Reflected Cross Site Scripting",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-02",
+    "name": "Testing for Stored Cross Site Scripting",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-03",
+    "name": "Testing for HTTP Verb Tampering",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-INPV-04",
+    "name": "Testing for HTTP Parameter Pollution",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-INPV-05",
+    "name": "Testing for SQL Injection",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-06",
+    "name": "Testing for LDAP Injection",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-07",
+    "name": "Testing for XML Injection",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-08",
+    "name": "Testing for SSI Injection",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-09",
+    "name": "Testing for XPath Injection",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-10",
+    "name": "Testing for IMAP SMTP Injection",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-11",
+    "name": "Testing for Code Injection",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-12",
+    "name": "Testing for Command Injection",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-13",
+    "name": "Testing for Format String Injection",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-14",
+    "name": "Testing for Incubated Vulnerability",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-15",
+    "name": "Testing for HTTP Splitting Smuggling",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-INPV-16",
+    "name": "Testing for HTTP Incoming Requests",
+    "evidence": "runtime"
+   },
+   {
+    "id": "WSTG-INPV-17",
+    "name": "Testing for Host Header Injection",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-INPV-18",
+    "name": "Testing for Server-side Template Injection",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-INPV-19",
+    "name": "Testing for Server-Side Request Forgery",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-ERRH-01",
+    "name": "Testing for Improper Error Handling",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-ERRH-02",
+    "name": "Testing for Stack Traces",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CRYP-01",
+    "name": "Testing for Weak Transport Layer Security",
+    "evidence": "runtime"
+   },
+   {
+    "id": "WSTG-CRYP-02",
+    "name": "Testing for Padding Oracle",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-CRYP-03",
+    "name": "Testing for Sensitive Information Sent via Unencrypted Channels",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CRYP-04",
+    "name": "Testing for Weak Encryption",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-BUSL-01",
+    "name": "Test Business Logic Data Validation",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-BUSL-02",
+    "name": "Test Ability to Forge Requests",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-BUSL-03",
+    "name": "Test Integrity Checks",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-BUSL-04",
+    "name": "Test for Process Timing",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-BUSL-05",
+    "name": "Test Number of Times a Function Can Be Used Limits",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-BUSL-06",
+    "name": "Testing for the Circumvention of Work Flows",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-BUSL-07",
+    "name": "Test Defenses Against Application Misuse",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-BUSL-08",
+    "name": "Test Upload of Unexpected File Types",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-BUSL-09",
+    "name": "Test Upload of Malicious Files",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-CLNT-01",
+    "name": "Testing for DOM-Based Cross Site Scripting",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-CLNT-02",
+    "name": "Testing for JavaScript Execution",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-CLNT-03",
+    "name": "Testing for HTML Injection",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-CLNT-04",
+    "name": "Testing for Client-side URL Redirect",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-CLNT-05",
+    "name": "Testing for CSS Injection",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-CLNT-06",
+    "name": "Testing for Client-side Resource Manipulation",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-CLNT-07",
+    "name": "Testing Cross Origin Resource Sharing",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CLNT-08",
+    "name": "Testing for Cross Site Flashing",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-CLNT-09",
+    "name": "Testing for Clickjacking",
+    "evidence": "both"
+   },
+   {
+    "id": "WSTG-CLNT-10",
+    "name": "Testing WebSockets",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-CLNT-11",
+    "name": "Testing Web Messaging",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-CLNT-12",
+    "name": "Testing Browser Storage",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-CLNT-13",
+    "name": "Testing for Cross Site Script Inclusion",
+    "evidence": "source"
+   },
+   {
+    "id": "WSTG-APIT-01",
+    "name": "Testing GraphQL",
+    "evidence": "source"
+   }
+  ]
+ },
+ "owasp_top10": {
+  "2021": {
+   "source": "OWASP Top 10:2021, https://owasp.org/Top10/2021/",
+   "categories": [
+    {
+     "id": "A01:2021",
+     "name": "Broken Access Control"
+    },
+    {
+     "id": "A02:2021",
+     "name": "Cryptographic Failures"
+    },
+    {
+     "id": "A03:2021",
+     "name": "Injection"
+    },
+    {
+     "id": "A04:2021",
+     "name": "Insecure Design"
+    },
+    {
+     "id": "A05:2021",
+     "name": "Security Misconfiguration"
+    },
+    {
+     "id": "A06:2021",
+     "name": "Vulnerable and Outdated Components"
+    },
+    {
+     "id": "A07:2021",
+     "name": "Identification and Authentication Failures"
+    },
+    {
+     "id": "A08:2021",
+     "name": "Software and Data Integrity Failures"
+    },
+    {
+     "id": "A09:2021",
+     "name": "Security Logging and Monitoring Failures"
+    },
+    {
+     "id": "A10:2021",
+     "name": "Server-Side Request Forgery (SSRF)"
+    }
+   ]
+  },
+  "2025": {
+   "source": "OWASP Top 10:2025, https://owasp.org/Top10/2025/",
+   "categories": [
+    {
+     "id": "A01:2025",
+     "name": "Broken Access Control"
+    },
+    {
+     "id": "A02:2025",
+     "name": "Security Misconfiguration"
+    },
+    {
+     "id": "A03:2025",
+     "name": "Software Supply Chain Failures"
+    },
+    {
+     "id": "A04:2025",
+     "name": "Cryptographic Failures"
+    },
+    {
+     "id": "A05:2025",
+     "name": "Injection"
+    },
+    {
+     "id": "A06:2025",
+     "name": "Insecure Design"
+    },
+    {
+     "id": "A07:2025",
+     "name": "Authentication Failures"
+    },
+    {
+     "id": "A08:2025",
+     "name": "Software or Data Integrity Failures"
+    },
+    {
+     "id": "A09:2025",
+     "name": "Security Logging & Alerting Failures"
+    },
+    {
+     "id": "A10:2025",
+     "name": "Mishandling of Exceptional Conditions"
+    }
+   ]
+  }
+ },
+ "iso27001": {
+  "version": "2022",
+  "source": "ISO/IEC 27001:2022, Annex A (the controls that a defect in software or its configuration can touch)",
+  "audit_supports": [
+   "A.8.8",
+   "A.8.25",
+   "A.8.28",
+   "A.8.29"
+  ],
+  "controls": [
+   {
+    "id": "A.5.14",
+    "name": "Information transfer"
+   },
+   {
+    "id": "A.5.15",
+    "name": "Access control"
+   },
+   {
+    "id": "A.5.16",
+    "name": "Identity management"
+   },
+   {
+    "id": "A.5.17",
+    "name": "Authentication information"
+   },
+   {
+    "id": "A.5.18",
+    "name": "Access rights"
+   },
+   {
+    "id": "A.5.19",
+    "name": "Information security in supplier relationships"
+   },
+   {
+    "id": "A.5.21",
+    "name": "Managing information security in the ICT supply chain"
+   },
+   {
+    "id": "A.5.23",
+    "name": "Information security for use of cloud services"
+   },
+   {
+    "id": "A.5.33",
+    "name": "Protection of records"
+   },
+   {
+    "id": "A.5.34",
+    "name": "Privacy and protection of PII"
+   },
+   {
+    "id": "A.8.2",
+    "name": "Privileged access rights"
+   },
+   {
+    "id": "A.8.3",
+    "name": "Information access restriction"
+   },
+   {
+    "id": "A.8.4",
+    "name": "Access to source code"
+   },
+   {
+    "id": "A.8.5",
+    "name": "Secure authentication"
+   },
+   {
+    "id": "A.8.6",
+    "name": "Capacity management"
+   },
+   {
+    "id": "A.8.7",
+    "name": "Protection against malware"
+   },
+   {
+    "id": "A.8.8",
+    "name": "Management of technical vulnerabilities"
+   },
+   {
+    "id": "A.8.9",
+    "name": "Configuration management"
+   },
+   {
+    "id": "A.8.10",
+    "name": "Information deletion"
+   },
+   {
+    "id": "A.8.11",
+    "name": "Data masking"
+   },
+   {
+    "id": "A.8.12",
+    "name": "Data leakage prevention"
+   },
+   {
+    "id": "A.8.13",
+    "name": "Information backup"
+   },
+   {
+    "id": "A.8.15",
+    "name": "Logging"
+   },
+   {
+    "id": "A.8.16",
+    "name": "Monitoring activities"
+   },
+   {
+    "id": "A.8.18",
+    "name": "Use of privileged utility programs"
+   },
+   {
+    "id": "A.8.19",
+    "name": "Installation of software on operational systems"
+   },
+   {
+    "id": "A.8.20",
+    "name": "Networks security"
+   },
+   {
+    "id": "A.8.21",
+    "name": "Security of network services"
+   },
+   {
+    "id": "A.8.22",
+    "name": "Segregation of networks"
+   },
+   {
+    "id": "A.8.24",
+    "name": "Use of cryptography"
+   },
+   {
+    "id": "A.8.25",
+    "name": "Secure development life cycle"
+   },
+   {
+    "id": "A.8.26",
+    "name": "Application security requirements"
+   },
+   {
+    "id": "A.8.27",
+    "name": "Secure system architecture and engineering principles"
+   },
+   {
+    "id": "A.8.28",
+    "name": "Secure coding"
+   },
+   {
+    "id": "A.8.29",
+    "name": "Security testing in development and acceptance"
+   },
+   {
+    "id": "A.8.30",
+    "name": "Outsourced development"
+   },
+   {
+    "id": "A.8.31",
+    "name": "Separation of development, test and production environments"
+   },
+   {
+    "id": "A.8.32",
+    "name": "Change management"
+   },
+   {
+    "id": "A.8.33",
+    "name": "Test information"
+   }
+  ]
+ },
+ "bsi": {
+  "source": "BSI, Ein Praxis-Leitfaden für IS-Penetrationstests, Version 1.2 (November 2016)",
+  "ratings": [
+   {
+    "id": "hoch",
+    "reaction": "sofort",
+    "severities": [
+     "critical",
+     "high"
+    ]
+   },
+   {
+    "id": "mittel",
+    "reaction": "kurzfristig",
+    "severities": [
+     "medium"
+    ]
+   },
+   {
+    "id": "niedrig",
+    "reaction": "mittelfristig",
+    "severities": [
+     "low"
+    ]
+   },
+   {
+    "id": "zur Information",
+    "reaction": "langfristig",
+    "severities": []
+   }
+  ],
+  "modules": [
+   {
+    "id": 1,
+    "name": "Konzeptionelle Schwächen"
+   },
+   {
+    "id": 2,
+    "name": "Umsetzung Härtungsmaßnahmen"
+   },
+   {
+    "id": 3,
+    "name": "Bekannte Schwachstellen"
+   },
+   {
+    "id": 4,
+    "name": "Exploits"
+   }
+  ]
+ },
+ "active": {
+  "$comment": "The active (whitebox, running-system) test classes of the active validation mode (ACTIVE-VALIDATION.md). Each protocol lists what an authorized active step checks against a running target, and the WSTG tests that an active result can answer. The classes are a checklist for the agent, not a script.",
+  "protocols": [
+   {
+    "id": "http",
+    "name": "HTTP: web application and API",
+    "classes": [
+     "Authentication and session: that the login, the session cookie and its flags, the lockout and the password reset behave on the running system as the code says (WSTG-ATHN, WSTG-SESS).",
+     "Authorization: request the resource of another principal with the session of a low-privilege user; confirm the access-control decision that the source review marked as a lead or needs_validation (WSTG-ATHZ).",
+     "Input handling: send the payloads of a confirmed injection or traversal lead and observe the result (WSTG-INPV).",
+     "Configuration served at runtime: the security headers, the HTTP methods, HSTS, CORS, the TLS the server presents, error pages and stack traces (WSTG-CONF, WSTG-CRYP, WSTG-ERRH).",
+     "Availability: a bounded check that a single small request the source review flagged is accepted without the limit the code lacks. Never stress the service."
+    ],
+    "wstg_answers": [
+     "WSTG-INFO-02",
+     "WSTG-INFO-04",
+     "WSTG-INFO-08",
+     "WSTG-INFO-09",
+     "WSTG-CONF-01",
+     "WSTG-CONF-06",
+     "WSTG-CONF-07",
+     "WSTG-CONF-10",
+     "WSTG-IDNT-04",
+     "WSTG-ATHN-01",
+     "WSTG-ATHN-02",
+     "WSTG-ATHN-03",
+     "WSTG-SESS-02",
+     "WSTG-SESS-09",
+     "WSTG-INPV-15",
+     "WSTG-INPV-17",
+     "WSTG-ERRH-01",
+     "WSTG-ERRH-02",
+     "WSTG-CRYP-01",
+     "WSTG-CRYP-03",
+     "WSTG-CLNT-07",
+     "WSTG-CLNT-09"
+    ]
+   },
+   {
+    "id": "mqtt",
+    "name": "MQTT: broker and messaging",
+    "classes": [
+     "Authentication: connect to the broker with no credentials and with a dummy client; confirm whether an anonymous or a wrong-tenant client is accepted.",
+     "Topic authorization: with a low-privilege client, subscribe to and publish on a topic of another tenant or an internal/system topic ($SYS, control topics); confirm the ACL that the source review marked as a lead.",
+     "Isolation and wildcards: subscribe with a wildcard (#, +) and confirm whether messages of other tenants arrive.",
+     "Retained messages and will: set a retained message or a will on a topic the client should not own.",
+     "Message handling: send an oversized or malformed packet, or a payload that a confirmed injection lead names, and observe whether the bound the code lacks is enforced. One connection, not a flood."
+    ],
+    "wstg_answers": []
+   },
+   {
+    "id": "object-storage",
+    "name": "Object storage: S3-compatible store",
+    "classes": [
+     "Bucket and object authorization: with the identity of one tenant, read, list, write and delete an object in the namespace of another tenant; confirm the policy that the source review marked as a lead.",
+     "Anonymous access: request a bucket and an object with no credentials; confirm whether public read or list is open where the code assumes it is closed.",
+     "Signed URLs: that a presigned URL binds the operation, the object and the expiry it should; try it after expiry and for another object.",
+     "Listing and versioning: that list and version operations do not reveal objects or old versions above the caller's access.",
+     "Upload handling: upload an object of an unexpected type or an oversized object where the code assumes a bound (WSTG-BUSL-08, WSTG-BUSL-09)."
+    ],
+    "wstg_answers": [
+     "WSTG-CONF-11",
+     "WSTG-ATHZ-04",
+     "WSTG-BUSL-08",
+     "WSTG-BUSL-09"
+    ]
+   },
+   {
+    "id": "streaming",
+    "name": "Streaming: RTSP, RTMP, WebRTC, HLS",
+    "classes": [
+     "Stream authorization: request a stream (play) and start a stream (publish) with the identity of a principal that should not reach it; confirm the token or key check that the source review marked as a lead.",
+     "Stream keys and tokens: that a play or publish token binds the one stream, the operation and the expiry; try it on another stream and after expiry.",
+     "Namespace and enumeration: ask for stream names or ids of other tenants; confirm whether the name space is guessable or lists above the caller's access.",
+     "Recording and playback: that access to a recording or a stored segment applies the same check as the live stream.",
+     "Connection handling: open and reset a connection or request an oversized segment where the code assumes a bound. One connection, not a flood."
+    ],
+    "wstg_answers": []
+   }
+  ]
+ }
+}

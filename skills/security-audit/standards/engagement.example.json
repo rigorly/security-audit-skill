@@ -1,0 +1,29 @@
+{
+  "client": "Example GmbH",
+  "test_object": "example-service, repository git.example.org/example/example-service",
+  "scope": ["the whole repository at the audited commit", "the running system on the authorised staging environment"],
+  "out_of_scope": ["production systems", "third-party services"],
+  "period": { "from": "2026-01-12", "to": "2026-01-13" },
+  "authorized_by": "Name and role of the person who may have the test object tested",
+  "authorization_date": "2026-01-09",
+  "owner_statement": true,
+  "protection_need": "normal",
+  "contacts": [{ "name": "Name", "role": "contact during the test", "reach": "how and when to reach them" }],
+  "data_handling": "who gets the report, where it is kept, and when it is deleted",
+  "classification": "confidential",
+  "notes": "",
+  "active_authorization": {
+    "statement": true,
+    "environment": "staging",
+    "authorized_by": "Name and role of the person who authorises active tests against the running system",
+    "authorization_date": "2026-01-09",
+    "note": "A separate, explicit permission to send traffic to the running system. environment is local or staging, never production."
+  },
+  "authorized_targets": [
+    { "host": "127.0.0.1", "label": "local", "ports": [8080, 8443], "protocols": ["http"], "note": "the API started locally from the repository" },
+    { "host": "127.0.0.1", "label": "local", "ports": [1883, 8883], "protocols": ["mqtt"], "note": "the local MQTT broker" },
+    { "host": "127.0.0.1", "label": "local", "ports": [9000], "protocols": ["object-storage"], "note": "the local S3-compatible store (for example MinIO)" },
+    { "host": "127.0.0.1", "label": "local", "ports": [554, 8554, 1935], "protocols": ["streaming"], "note": "the local streaming server (RTSP/RTMP)" },
+    { "host": "staging.example.test", "label": "staging", "protocols": ["http", "streaming"], "note": "the named staging host; add it only when the owner has authorised it in active_authorization" }
+  ]
+}
